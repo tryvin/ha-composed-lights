@@ -1,8 +1,8 @@
 {
   "domain": "composed_light",
   "name": "Composed Light",
-  "codeowners": ["@tryvin"],
   "categories": ["helpers"],
+  "codeowners": ["@tryvin"],
   "config_flow": true,
   "dependencies": ["light"],
   "documentation": "https://github.com/tryvin/ha-composed-lights",
