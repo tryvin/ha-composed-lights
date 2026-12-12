@@ -233,7 +233,6 @@ class ComposedLight(LightEntity, RestoreEntity):
         await super().async_added_to_hass()
         await self._async_restore()
 
-        self._update_from_sources()
         self.async_on_remove(
             async_track_state_change_event(
                 self.hass,
@@ -241,6 +240,7 @@ class ComposedLight(LightEntity, RestoreEntity):
                 self._handle_state_change,
             )
         )
+        self._update_from_sources()
         self.async_write_ha_state()
 
     @callback

@@ -305,6 +305,35 @@ async def main() -> None:
         assert reloaded_state.state == STATE_ON, reloaded_state
         assert reloaded_state.attributes["brightness"] == 128, reloaded_state.attributes
 
+        reconfigure_flow = await hass.config_entries.flow.async_init(
+            DOMAIN,
+            context={
+                "source": config_entries.SOURCE_RECONFIGURE,
+                "entry_id": entry.entry_id,
+            },
+        )
+        assert reconfigure_flow["type"] is data_entry_flow.FlowResultType.FORM, (
+            reconfigure_flow
+        )
+        reconfigure_result = await hass.config_entries.flow.async_configure(
+            reconfigure_flow["flow_id"],
+            {
+                CONF_NAME: "Test Light Renamed",
+                "power_entity": POWER_ENTITY,
+                "capability_entity": CAPABILITY_ENTITY,
+            },
+        )
+        assert reconfigure_result["type"] is data_entry_flow.FlowResultType.ABORT, (
+            reconfigure_result
+        )
+        assert reconfigure_result["reason"] == "reconfigure_successful"
+        await _async_wait(hass)
+
+        updated_entry = hass.config_entries.async_get_entry(entry.entry_id)
+        assert updated_entry is not None
+        assert updated_entry.title == "Test Light Renamed", updated_entry.title
+        assert hass.states.get(composed_entity_id) is not None
+
         print(f"smoke ok: {composed_entity_id}")
     finally:
         await hass.async_stop()
