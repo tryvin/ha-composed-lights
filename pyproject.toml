@@ -1,0 +1,20 @@
+[project]
+name = "ha-composed-lights"
+version = "0.1.0"
+description = "Home Assistant integration for lights composed from a power entity and a capability light"
+readme = "README.md"
+requires-python = ">=3.14"
+license = { text = "MIT" }
+authors = [{ name = "tryvin" }]
+classifiers = [
+  "Intended Audience :: End Users/Desktop",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3.14",
+]
+
+[tool.ruff]
+target-version = "py314"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["B", "E", "F", "I", "RUF", "SIM", "UP"]

@@ -1,0 +1,12 @@
+{
+  "domain": "composed_light",
+  "name": "Composed Light",
+  "codeowners": ["@tryvin"],
+  "config_flow": true,
+  "dependencies": ["light"],
+  "documentation": "https://github.com/tryvin/ha-composed-lights",
+  "integration_type": "helper",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/tryvin/ha-composed-lights/issues",
+  "version": "0.1.0"
+}

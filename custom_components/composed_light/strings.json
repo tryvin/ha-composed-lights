@@ -1,0 +1,64 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add composed light",
+        "description": "Combine a power entity with a light that provides brightness and color.",
+        "data": {
+          "name": "Name",
+          "power_entity": "Power entity",
+          "capability_entity": "Capability light",
+          "startup_delay": "Startup delay",
+          "ready_timeout": "Ready timeout"
+        },
+        "data_description": {
+          "name": "Name for the composed light.",
+          "power_entity": "Entity whose on/off state is exposed and switched. Supports light, switch, fan, and input_boolean entities.",
+          "capability_entity": "Light entity used for brightness, color temperature, color, and effect attributes.",
+          "startup_delay": "Minimum time to wait after power is switched on before sending a command to the capability light.",
+          "ready_timeout": "Maximum time to wait for the power entity to report on and for the capability light to become available."
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigure composed light",
+        "description": "Change the name, power entity, or capability light.",
+        "data": {
+          "name": "Name",
+          "power_entity": "Power entity",
+          "capability_entity": "Capability light"
+        },
+        "data_description": {
+          "name": "Name for the composed light.",
+          "power_entity": "Entity whose on/off state is exposed and switched. Supports light, switch, fan, and input_boolean entities.",
+          "capability_entity": "Light entity used for brightness, color temperature, color, and effect attributes."
+        }
+      }
+    },
+    "error": {
+      "name_required": "Name is required.",
+      "invalid_power_domain": "Power entity must be a light, switch, fan, or input_boolean entity.",
+      "invalid_capability_domain": "Capability entity must be a light entity.",
+      "entity_not_found": "Entity not found.",
+      "same_entity": "Power entity and capability light must be different entities."
+    },
+    "abort": {
+      "already_configured": "[%key:common::config_flow::abort::already_configured_device%]",
+      "reconfigure_successful": "Reconfiguration successful."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Composed light options",
+        "data": {
+          "startup_delay": "Startup delay",
+          "ready_timeout": "Ready timeout"
+        },
+        "data_description": {
+          "startup_delay": "Minimum time to wait after power is switched on before sending a command to the capability light.",
+          "ready_timeout": "Maximum time to wait for the power entity to report on and for the capability light to become available."
+        }
+      }
+    }
+  }
+}

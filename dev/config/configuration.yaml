@@ -1,0 +1,8 @@
+default_config:
+
+demo:
+
+logger:
+  default: info
+  logs:
+    custom_components.composed_light: debug
